@@ -53,7 +53,7 @@
       overflow-x: clip;
       width: 100%;
       max-width: 100%;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5rem);
       background-image:
         radial-gradient(circle at 86% 8%, rgba(20, 184, 166, 0.13), transparent 40%),
         radial-gradient(circle at 10% 24%, rgba(217, 174, 82, 0.08), transparent 36%),
@@ -142,6 +142,7 @@
       color: var(--ink-secondary);
     }
 
+    .emergency-actions a strong,
     .emergency-actions strong {
       color: var(--ink-primary);
     }
@@ -266,6 +267,11 @@
     .btn-ghost:hover {
       border-color: var(--accent-gold);
       color: var(--accent-gold);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d285, var(--accent-gold));
+      color: #07121b;
     }
 
     .menu-toggle {
@@ -814,6 +820,32 @@
       color: var(--ink-primary);
     }
 
+    .direct-channels {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .direct-channel-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: rgba(20, 184, 166, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+    }
+
+    .direct-channel-link span {
+      color: var(--accent-teal-bright);
+      font-weight: 700;
+    }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -854,6 +886,13 @@
       border-color: var(--accent-teal-bright);
     }
 
+    .dispatch-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
     .form-feedback {
       margin-top: 1rem;
       padding: 0.95rem 1.1rem;
@@ -867,6 +906,11 @@
 
     .form-feedback.visible {
       display: block;
+    }
+
+    /* Mobile Quick Action Dock */
+    .mobile-dock {
+      display: none;
     }
 
     /* Footer */
@@ -998,7 +1042,8 @@
       .departments-grid,
       .premium-grid,
       .form-row,
-      .hero-metrics {
+      .hero-metrics,
+      .dispatch-actions {
         grid-template-columns: 1fr;
       }
 
@@ -1150,6 +1195,42 @@
         line-height: 1.6;
         padding: 0.8rem 0.9rem;
       }
+
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        z-index: 55;
+        padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom, 0px));
+        background: rgba(6, 15, 24, 0.95);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .mobile-dock a {
+        min-height: 42px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .mobile-dock__wa {
+        background: rgba(20, 184, 166, 0.16);
+        border: 1px solid var(--border-glow);
+        color: var(--accent-teal-bright);
+      }
+
+      .mobile-dock__book {
+        background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-teal));
+        color: #041216;
+      }
     }
   </style>
 </head>
@@ -1162,8 +1243,8 @@
         <span>غرفة الطوارئ والإسعاف الميداني في حالة جاهزية مستمرة 24/7</span>
       </div>
       <div class="emergency-actions">
-        <span>الخط الساخن للطوارئ: <strong>+249 (0) 183-774-900</strong></span>
-        <span>الإحالة الطبية: <strong>تواصل فوري عبر العيادات المحولة</strong></span>
+        <span>الخط الساخن للطوارئ: <a href="tel:+249905116164"><strong>+249905116164</strong></a></span>
+        <span>التنسيق الإلكتروني: <a href="mailto:ahmedprogram918@gmail.com"><strong>ahmedprogram918@gmail.com</strong></a></span>
       </div>
     </div>
   </div>
@@ -1509,7 +1590,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              يساعدك على تجهيز ملخص منظم يتضمن اسم المراجع، رقم الهاتف، القسم المطلوب، مستوى الأولوية، وملاحظات الحالة مع إصدار رمز متابعة فوري.
+              يساعدك على تجهيز ملخص منظم يتضمن اسم المراجع، رقم الهاتف، القسم المطلوب، مستوى الأولوية، وملاحظات الحالة مع إصدار رمز متابعة فوري وإرساله عبر واتساب أو البريد الإلكتروني.
             </div>
           </div>
 
@@ -1535,7 +1616,7 @@
             <h2>حجز موعد أو إرسال طلب فرز وإحالة</h2>
           </div>
           <p>
-            أدخل بيانات المراجع والقسم المطلوب لتجهيز ملخص الاستقبال الأولي قبل الوصول إلى المستشفى.
+            أدخل بيانات المراجع والقسم المطلوب لتجهيز ملخص الاستقبال الأولي وإرساله مباشرة إلى قنوات التنسيق.
           </p>
         </div>
 
@@ -1559,6 +1640,17 @@
                 <strong>السبت إلى الخميس — فترتان صباحية ومسائية</strong>
               </li>
             </ul>
+
+            <div class="direct-channels">
+              <a class="direct-channel-link" href="https://wa.me/249905116164" target="_blank" rel="noopener noreferrer">
+                <span>واتساب التنسيق المباشر</span>
+                <strong dir="ltr">+249905116164</strong>
+              </a>
+              <a class="direct-channel-link" href="mailto:ahmedprogram918@gmail.com">
+                <span>البريد الإلكتروني للاستقبال</span>
+                <strong dir="ltr">ahmedprogram918@gmail.com</strong>
+              </a>
+            </div>
           </div>
 
           <form class="booking-form" id="triageForm" novalidate>
@@ -1600,12 +1692,22 @@
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">إصدار بطاقة طلب الاستقبال</button>
 
+            <div class="dispatch-actions" id="dispatchActions" style="display: none;">
+              <a id="whatsappDispatchBtn" class="btn btn-ghost" href="https://wa.me/249905116164" target="_blank" rel="noopener noreferrer">إرسال عبر واتساب</a>
+              <a id="emailDispatchBtn" class="btn btn-gold" href="mailto:ahmedprogram918@gmail.com">إرسال عبر البريد</a>
+            </div>
+
             <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="mobile-dock" aria-label="وصول سريع للجوال">
+    <a class="mobile-dock__wa" href="https://wa.me/249905116164" target="_blank" rel="noopener noreferrer">واتساب التنسيق</a>
+    <a class="mobile-dock__book" href="#booking">حجز / فرز سريع</a>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1614,12 +1716,15 @@
         <div>منظومة الرعاية الطبية والطوارئ والخدمات التشخيصية</div>
       </div>
       <div>
-        تصميم وتطوير واجهة الويب بواسطة فريق هندسة البرمجيات
+        للتنسيق والدعم: <a href="mailto:ahmedprogram918@gmail.com"><strong>ahmedprogram918@gmail.com</strong></a> • <a href="tel:+249905116164"><strong>+249905116164</strong></a>
       </div>
     </div>
   </footer>
 
   <script>
+    const DISPATCH_WHATSAPP = '249905116164';
+    const DISPATCH_EMAIL = 'ahmedprogram918@gmail.com';
+
     // Mobile menu toggle
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -1663,9 +1768,12 @@
       });
     });
 
-    // Triage / appointment request summary generator
+    // Triage / appointment request summary generator & direct dispatch
     const triageForm = document.getElementById('triageForm');
     const formFeedback = document.getElementById('formFeedback');
+    const dispatchActions = document.getElementById('dispatchActions');
+    const whatsappDispatchBtn = document.getElementById('whatsappDispatchBtn');
+    const emailDispatchBtn = document.getElementById('emailDispatchBtn');
 
     triageForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1677,6 +1785,7 @@
       const notes = document.getElementById('clinicalNotes').value.trim();
 
       if (!name || !phone) {
+        dispatchActions.style.display = 'none';
         formFeedback.className = 'form-feedback visible';
         formFeedback.style.background = 'rgba(239, 68, 68, 0.16)';
         formFeedback.style.borderColor = 'rgba(239, 68, 68, 0.45)';
@@ -1686,6 +1795,27 @@
       }
 
       const refCode = 'SMC-' + Math.floor(100000 + Math.random() * 900000);
+      const summaryLines = [
+        'طلب استقبال / فرز طبي — مستشفى السلاح الطبي (السودان)',
+        'رمز المتابعة: ' + refCode,
+        'المراجع: ' + name,
+        'رقم الهاتف: ' + phone,
+        'القسم: ' + dept,
+        'الأولوية: ' + urgency
+      ];
+      if (notes) {
+        summaryLines.push('ملاحظات الحالة: ' + notes);
+      }
+      const plainSummary = summaryLines.join('\n');
+
+      whatsappDispatchBtn.href =
+        'https://wa.me/' + DISPATCH_WHATSAPP + '?text=' + encodeURIComponent(plainSummary);
+      emailDispatchBtn.href =
+        'mailto:' + DISPATCH_EMAIL +
+        '?subject=' + encodeURIComponent('طلب استقبال طبي ' + refCode + ' - ' + name) +
+        '&body=' + encodeURIComponent(plainSummary);
+      dispatchActions.style.display = 'grid';
+
       formFeedback.className = 'form-feedback visible';
       formFeedback.style.background = 'rgba(20, 184, 166, 0.14)';
       formFeedback.style.borderColor = 'rgba(45, 212, 191, 0.45)';
@@ -1694,7 +1824,8 @@
         '<strong>تم تجهيز ملخص طلب الاستقبال (رمز المتابعة: ' + refCode + ')</strong><br>' +
         'المراجع: ' + name + ' | الهاتف: ' + phone + '<br>' +
         'القسم: ' + dept + ' | الأولوية: ' + urgency +
-        (notes ? '<br>ملاحظات الحالة: ' + notes : '');
+        (notes ? '<br>ملاحظات الحالة: ' + notes : '') +
+        '<br><span style="font-size:0.8rem;opacity:0.9;">يمكنك الآن الضغط على زر الإرسال عبر واتساب أو البريد الإلكتروني لإرسال التفاصيل مباشرة.</span>';
     });
   </script>
 </body>
