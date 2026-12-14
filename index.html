@@ -9,25 +9,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #07111a;
-      --bg-surface: #0d1d2b;
-      --bg-card: #122638;
-      --bg-card-hover: #183249;
-      --ink-primary: #f3f7fa;
-      --ink-secondary: #a9bfd0;
-      --ink-muted: #7690a5;
+      --bg-canvas: #060f18;
+      --bg-surface: #0b1824;
+      --bg-card: #102233;
+      --bg-card-hover: #152d43;
+      --ink-primary: #f4f8fb;
+      --ink-secondary: #adc3d4;
+      --ink-muted: #7893a8;
       --accent-teal: #14b8a6;
       --accent-teal-bright: #2dd4bf;
-      --accent-gold: #d4a84f;
+      --accent-gold: #d9ae52;
       --accent-crimson: #ef4444;
-      --border-subtle: rgba(243, 247, 250, 0.11);
-      --border-glow: rgba(45, 212, 191, 0.36);
+      --border-subtle: rgba(244, 248, 251, 0.1);
+      --border-glow: rgba(45, 212, 191, 0.34);
+      --border-gold: rgba(217, 174, 82, 0.34);
       --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.45);
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-pill: 999px;
       --container-max: 1240px;
+      --gutter: clamp(1rem, 3vw, 2rem);
     }
 
     *, *::before, *::after {
@@ -40,31 +42,35 @@
       scroll-behavior: smooth;
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
       font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
-      line-height: 1.7;
-      overflow-x: hidden;
-      max-width: 100vw;
+      line-height: 1.72;
+      overflow-x: clip;
+      width: 100%;
+      max-width: 100%;
       padding-bottom: env(safe-area-inset-bottom, 0px);
       background-image:
-        radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.14), transparent 42%),
-        radial-gradient(circle at 12% 28%, rgba(212, 168, 79, 0.09), transparent 38%),
-        linear-gradient(180deg, #07111a 0%, #091622 55%, #060e16 100%);
+        radial-gradient(circle at 86% 8%, rgba(20, 184, 166, 0.13), transparent 40%),
+        radial-gradient(circle at 10% 24%, rgba(217, 174, 82, 0.08), transparent 36%),
+        linear-gradient(180deg, #060f18 0%, #091622 55%, #050c14 100%);
     }
 
     h1, h2, h3, h4, .brand-title {
       font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
-      line-height: 1.25;
+      line-height: 1.28;
       font-weight: 800;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     p, span, li, strong, label, button, a {
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     a {
@@ -78,20 +84,22 @@
     }
 
     section[id] {
-      scroll-margin-top: 86px;
+      scroll-margin-top: 84px;
     }
 
     .container {
-      width: min(var(--container-max), calc(100% - 2.5rem));
+      width: 100%;
+      max-width: var(--container-max);
       margin-inline: auto;
+      padding-inline: var(--gutter);
     }
 
     /* Top Command & Emergency Strip */
     .emergency-strip {
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.18), rgba(20, 184, 166, 0.14), rgba(212, 168, 79, 0.16));
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(20, 184, 166, 0.12), rgba(217, 174, 82, 0.14));
       border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
-      padding: 0.55rem 0;
+      font-size: 0.85rem;
+      padding: 0.58rem 0;
     }
 
     .emergency-strip__inner {
@@ -99,7 +107,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .live-badge {
@@ -145,7 +153,7 @@
       z-index: 60;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(7, 17, 26, 0.88);
+      background: rgba(6, 15, 24, 0.9);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -160,8 +168,9 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.8rem;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand > div {
@@ -169,41 +178,40 @@
     }
 
     .brand-emblem {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.24), rgba(212, 168, 79, 0.22));
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(217, 174, 82, 0.2));
       border: 1px solid var(--border-glow);
       color: var(--accent-teal-bright);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--ink-primary);
       display: block;
     }
 
     .brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--accent-gold);
       font-weight: 600;
-      letter-spacing: 0.2px;
       display: block;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.45rem;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 0.94rem;
-      font-weight: 500;
+      font-size: 0.93rem;
+      font-weight: 600;
       color: var(--ink-secondary);
       transition: color 0.2s ease;
     }
@@ -215,7 +223,7 @@
     .nav-cta {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-shrink: 0;
     }
 
@@ -239,13 +247,13 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-teal), #0d9488);
+      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-teal));
       color: #041216;
-      box-shadow: 0 10px 26px rgba(20, 184, 166, 0.28);
+      box-shadow: 0 10px 26px rgba(20, 184, 166, 0.26);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, var(--accent-teal-bright), var(--accent-teal));
+      filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
@@ -275,15 +283,13 @@
 
     /* Hero Section */
     .hero {
-      position: relative;
-      padding: 4.5rem 0 4rem;
-      overflow: hidden;
+      padding: 4rem 0 3.5rem;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.5rem;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 2.25rem;
       align-items: center;
     }
 
@@ -292,29 +298,37 @@
     .operations-banner > div,
     .pillars,
     .booking-grid > div,
-    .dept-card {
+    .dept-card,
+    .premium-card,
+    .faq-item {
       min-width: 0;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       max-width: 100%;
-      padding: 0.42rem 0.95rem;
+      padding: 0.42rem 0.92rem;
       border-radius: var(--radius-pill);
-      background: rgba(20, 184, 166, 0.12);
-      border: 1px solid rgba(45, 212, 191, 0.3);
+      background: rgba(20, 184, 166, 0.11);
+      border: 1px solid rgba(45, 212, 191, 0.28);
       color: var(--accent-teal-bright);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow--gold {
+      background: rgba(217, 174, 82, 0.12);
+      border-color: var(--border-gold);
+      color: #f3d285;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
-      margin-bottom: 1.15rem;
-      letter-spacing: -0.3px;
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      margin-bottom: 1.05rem;
+      letter-spacing: -0.2px;
     }
 
     .hero h1 span {
@@ -325,29 +339,29 @@
     }
 
     .hero-lead {
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       color: var(--ink-secondary);
       max-width: 60ch;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.65rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      margin-bottom: 2.4rem;
+      gap: 0.85rem;
+      margin-bottom: 2.1rem;
     }
 
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      padding-top: 1.4rem;
+      gap: 0.9rem;
+      padding-top: 1.3rem;
       border-top: 1px solid var(--border-subtle);
     }
 
     .metric-box {
-      background: rgba(18, 38, 56, 0.65);
+      background: linear-gradient(160deg, rgba(16, 34, 51, 0.85), rgba(11, 24, 36, 0.9));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 0.9rem 1rem;
@@ -355,7 +369,7 @@
 
     .metric-val {
       font-family: 'Cairo', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       font-weight: 900;
       color: var(--accent-teal-bright);
       display: block;
@@ -372,12 +386,11 @@
 
     /* Hero Diagnostic & Command Panel */
     .command-panel {
-      background: linear-gradient(165deg, rgba(18, 38, 56, 0.95), rgba(10, 23, 35, 0.96));
+      background: linear-gradient(165deg, rgba(16, 34, 51, 0.96), rgba(9, 20, 31, 0.98));
       border: 1px solid var(--border-glow);
       border-radius: var(--radius-xl);
-      padding: 1.65rem;
+      padding: 1.55rem;
       box-shadow: var(--shadow-elevated);
-      position: relative;
     }
 
     .panel-header {
@@ -386,29 +399,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding-bottom: 1rem;
-      margin-bottom: 1.2rem;
+      padding-bottom: 0.95rem;
+      margin-bottom: 1.1rem;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .panel-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--accent-gold);
-      background: rgba(212, 168, 79, 0.14);
-      border: 1px solid rgba(212, 168, 79, 0.35);
-      padding: 0.28rem 0.7rem;
+      color: #f3d285;
+      background: rgba(217, 174, 82, 0.14);
+      border: 1px solid var(--border-gold);
+      padding: 0.26rem 0.68rem;
       border-radius: var(--radius-pill);
-      white-space: nowrap;
     }
 
     .ecg-svg {
       width: 100%;
-      height: 78px;
-      background: rgba(7, 17, 26, 0.75);
+      height: 74px;
+      background: rgba(6, 15, 24, 0.8);
       border-radius: var(--radius-md);
       border: 1px solid rgba(45, 212, 191, 0.18);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
       padding: 0.35rem;
     }
 
@@ -431,8 +443,8 @@
 
     .status-list {
       display: grid;
-      gap: 0.75rem;
-      margin-bottom: 1.3rem;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
     }
 
     .status-row {
@@ -440,19 +452,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.65rem;
-      background: rgba(7, 17, 26, 0.62);
+      background: rgba(6, 15, 24, 0.68);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 0.75rem 0.95rem;
-      font-size: 0.9rem;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.88rem;
     }
 
     .status-pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.24rem 0.68rem;
+      padding: 0.24rem 0.66rem;
       border-radius: var(--radius-pill);
-      white-space: nowrap;
       flex-shrink: 0;
     }
 
@@ -469,14 +480,14 @@
     }
 
     .pill-gold {
-      background: rgba(212, 168, 79, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(212, 168, 79, 0.35);
+      background: rgba(217, 174, 82, 0.16);
+      color: #f3d285;
+      border: 1px solid var(--border-gold);
     }
 
     /* Sections */
     section {
-      padding: 4.5rem 0;
+      padding: 3.75rem 0;
     }
 
     .section-head {
@@ -484,37 +495,37 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1.2rem;
-      margin-bottom: 2.5rem;
+      gap: 1.1rem;
+      margin-bottom: 2.1rem;
     }
 
     .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      margin-top: 0.35rem;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      margin-top: 0.25rem;
     }
 
     .section-head p {
       max-width: 48ch;
       color: var(--ink-secondary);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     /* Interactive Specialty Tabs & Grid */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.8rem;
+      gap: 0.55rem;
+      margin-bottom: 1.65rem;
     }
 
     .filter-btn {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--ink-secondary);
-      padding: 0.58rem 1.1rem;
+      padding: 0.56rem 1.05rem;
       min-height: 44px;
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -530,23 +541,23 @@
     .departments-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
     .dept-card {
-      background: var(--bg-card);
+      background: linear-gradient(170deg, rgba(16, 34, 51, 0.92), rgba(11, 24, 36, 0.96));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 1.55rem;
+      padding: 1.45rem;
       transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.95rem;
     }
 
     .dept-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       background: var(--bg-card-hover);
       border-color: var(--border-glow);
     }
@@ -563,27 +574,27 @@
     }
 
     .dept-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       display: grid;
       place-items: center;
       background: rgba(20, 184, 166, 0.13);
       color: var(--accent-teal-bright);
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.95rem;
       border: 1px solid rgba(45, 212, 191, 0.25);
       flex-shrink: 0;
     }
 
     .dept-card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 0.45rem;
+      font-size: 1.12rem;
+      margin-bottom: 0.4rem;
     }
 
     .dept-card p {
       color: var(--ink-secondary);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .dept-meta {
@@ -591,48 +602,48 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.4rem 0.75rem;
-      padding-top: 0.85rem;
+      gap: 0.35rem 0.75rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
     /* Field Operations & National Role */
     .operations-banner {
-      background: linear-gradient(135deg, rgba(18, 38, 56, 0.92), rgba(13, 33, 49, 0.95));
+      background: linear-gradient(145deg, rgba(16, 34, 51, 0.95), rgba(10, 22, 34, 0.98));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
-      padding: 2.4rem;
+      padding: 2.1rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+      gap: 1.85rem;
       align-items: center;
     }
 
     .pillars {
       display: grid;
-      gap: 1.15rem;
+      gap: 1rem;
     }
 
     .pillar-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.95rem;
-      background: rgba(7, 17, 26, 0.55);
+      gap: 0.9rem;
+      background: rgba(6, 15, 24, 0.62);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1.05rem;
     }
 
     .pillar-num {
       font-family: 'Cairo', sans-serif;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #06131a;
       background: var(--accent-gold);
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 9px;
       display: grid;
       place-items: center;
@@ -641,20 +652,130 @@
     }
 
     .pillar-item h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.25rem;
+      font-size: 1.02rem;
+      margin-bottom: 0.22rem;
     }
 
     .pillar-item p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Extra Premium Cards: Care Pathways & Patient Guide */
+    .premium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .premium-card {
+      background: linear-gradient(160deg, rgba(18, 38, 56, 0.9), rgba(10, 22, 34, 0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .premium-card__badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #f3d285;
+      background: rgba(217, 174, 82, 0.14);
+      border: 1px solid var(--border-gold);
+      padding: 0.24rem 0.68rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .premium-card h3 {
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+    }
+
+    .premium-card p {
       font-size: 0.9rem;
       color: var(--ink-secondary);
+    }
+
+    .checklist-mini {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .checklist-mini li::before {
+      content: "• ";
+      color: var(--accent-teal-bright);
+      font-weight: 900;
+    }
+
+    /* FAQ Accordion Card */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--ink-primary);
+      padding: 1rem 1.25rem;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      color: var(--accent-teal-bright);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 1.25rem 1.1rem;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.85rem;
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
     }
 
     /* Appointment & Triage Booking Section */
     .booking-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 2rem;
+      gap: 1.85rem;
       align-items: start;
     }
 
@@ -663,20 +784,20 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
-      padding: 2rem;
+      padding: 1.85rem;
     }
 
     .info-list {
       list-style: none;
       display: grid;
-      gap: 1rem;
-      margin-top: 1.25rem;
+      gap: 0.9rem;
+      margin-top: 1.15rem;
     }
 
     .info-list li {
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 1rem;
       border-radius: var(--radius-md);
-      background: rgba(7, 17, 26, 0.55);
+      background: rgba(6, 15, 24, 0.62);
       border: 1px solid var(--border-subtle);
     }
 
@@ -689,22 +810,22 @@
     }
 
     .info-list strong {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--ink-primary);
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      gap: 0.95rem;
+      margin-bottom: 0.95rem;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
-      margin-bottom: 1rem;
+      gap: 0.4rem;
+      margin-bottom: 0.95rem;
     }
 
     .form-group label {
@@ -716,10 +837,10 @@
     .form-group input,
     .form-group select,
     .form-group textarea {
-      background: rgba(7, 17, 26, 0.8);
+      background: rgba(6, 15, 24, 0.84);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 0.78rem 0.95rem;
+      padding: 0.76rem 0.95rem;
       min-height: 44px;
       color: var(--ink-primary);
       font-size: 1rem;
@@ -751,8 +872,8 @@
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 2.5rem 0;
-      background: rgba(5, 12, 19, 0.9);
+      padding: 2.25rem 0;
+      background: rgba(4, 10, 16, 0.92);
       color: var(--ink-secondary);
       font-size: 0.88rem;
     }
@@ -765,7 +886,7 @@
       gap: 1rem;
     }
 
-    /* Responsive Breakpoints */
+    /* Tablet & Mobile Breakpoints */
     @media (max-width: 980px) {
       .hero-grid,
       .operations-banner,
@@ -773,7 +894,8 @@
         grid-template-columns: 1fr;
       }
 
-      .departments-grid {
+      .departments-grid,
+      .premium-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -791,12 +913,12 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 76px;
+        top: 100%;
         inset-inline: 0;
-        background: rgba(7, 17, 26, 0.98);
+        background: rgba(6, 15, 24, 0.98);
         border-bottom: 1px solid var(--border-subtle);
-        padding: 1.25rem 1.5rem;
-        gap: 0.75rem;
+        padding: 1rem var(--gutter) 1.25rem;
+        gap: 0.5rem;
       }
 
       .nav-links.open a {
@@ -807,75 +929,87 @@
     }
 
     @media (max-width: 640px) {
-      .container {
-        width: min(var(--container-max), calc(100% - 1.5rem));
+      :root {
+        --gutter: 1rem;
       }
 
       section {
-        padding: 3rem 0;
+        padding: 2.6rem 0;
+      }
+
+      .section-head {
+        margin-bottom: 1.5rem;
+        gap: 0.75rem;
       }
 
       .emergency-strip {
-        font-size: 0.8rem;
-        padding: 0.5rem 0;
+        font-size: 0.78rem;
+        padding: 0.48rem 0;
       }
 
       .emergency-actions {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.25rem;
+        gap: 0.2rem;
       }
 
       .nav-wrap {
-        min-height: 68px;
+        min-height: 64px;
       }
 
       .brand {
-        gap: 0.65rem;
+        gap: 0.6rem;
       }
 
       .brand-emblem {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         border-radius: 11px;
       }
 
       .brand-title {
-        font-size: 0.96rem;
+        font-size: 0.92rem;
       }
 
       .brand-sub {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
+      }
+
+      .nav-cta {
+        gap: 0.45rem;
       }
 
       .nav-cta .btn-primary {
-        padding: 0.65rem 0.95rem;
-        font-size: 0.84rem;
+        padding: 0.6rem 0.85rem;
+        font-size: 0.8rem;
+        min-height: 40px;
       }
 
-      .nav-links.open {
-        top: 68px;
+      .menu-toggle {
+        width: 40px;
+        height: 40px;
       }
 
       .departments-grid,
+      .premium-grid,
       .form-row,
       .hero-metrics {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        padding: 2rem 0 2.5rem;
+        padding: 1.75rem 0 2rem;
       }
 
       .hero-lead {
-        font-size: 0.98rem;
-        margin-bottom: 1.35rem;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
       }
 
       .hero-actions {
         flex-direction: column;
-        gap: 0.7rem;
-        margin-bottom: 1.75rem;
+        gap: 0.65rem;
+        margin-bottom: 1.5rem;
       }
 
       .hero-actions .btn {
@@ -886,9 +1020,20 @@
       .info-card,
       .booking-form,
       .operations-banner,
-      .dept-card {
-        padding: 1.25rem;
+      .dept-card,
+      .premium-card,
+      .faq-item {
+        padding: 1.15rem;
         border-radius: var(--radius-lg);
+      }
+
+      .faq-trigger {
+        padding: 0.95rem 1.05rem;
+        font-size: 0.92rem;
+      }
+
+      .faq-panel {
+        padding: 0.8rem 1.05rem 1rem;
       }
 
       .status-row {
@@ -906,13 +1051,13 @@
 
       .filter-btn {
         width: 100%;
-        padding: 0.55rem 0.75rem;
-        font-size: 0.84rem;
+        padding: 0.52rem 0.65rem;
+        font-size: 0.82rem;
         text-align: center;
       }
 
       .pillar-item {
-        padding: 0.85rem 0.95rem;
+        padding: 0.85rem 0.9rem;
       }
     }
   </style>
@@ -937,7 +1082,7 @@
     <div class="container nav-wrap">
       <a href="#top" class="brand">
         <div class="brand-emblem" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v20M2 12h20" />
             <circle cx="12" cy="12" r="8.5" stroke-opacity="0.35" />
           </svg>
@@ -951,7 +1096,9 @@
       <nav aria-label="القائمة الرئيسية">
         <ul class="nav-links" id="navLinks">
           <li><a href="#departments">الأقسام التخصصية</a></li>
+          <li><a href="#pathways">مسارات الرعاية</a></li>
           <li><a href="#operations">الاستجابة والجاهزية</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
           <li><a href="#booking">حجز موعد وفرز طبي</a></li>
         </ul>
       </nav>
@@ -999,14 +1146,14 @@
         <aside class="command-panel" aria-label="مؤشر الجاهزية السريرية">
           <div class="panel-header">
             <div>
-              <h2 style="font-size: 1.1rem;">مؤشر الجاهزية السريرية المباشر</h2>
-              <span style="font-size: 0.8rem; color: var(--ink-muted);">تحديث تشغيلي لمنظومة الاستجابة</span>
+              <h2 style="font-size: 1.08rem;">مؤشر الجاهزية السريرية المباشر</h2>
+              <span style="font-size: 0.78rem; color: var(--ink-muted);">تحديث تشغيلي لمنظومة الاستجابة</span>
             </div>
             <span class="panel-tag">بروتوكول الاستجابة</span>
           </div>
 
-          <svg class="ecg-svg" viewBox="0 0 520 76" aria-hidden="true">
-            <path class="ecg-path" d="M0,42 L70,42 L92,42 L106,14 L122,64 L138,24 L152,42 L245,42 L267,42 L281,12 L297,66 L313,22 L327,42 L420,42 L442,42 L456,16 L472,62 L488,25 L502,42 L520,42" />
+          <svg class="ecg-svg" viewBox="0 0 520 74" aria-hidden="true">
+            <path class="ecg-path" d="M0,40 L70,40 L92,40 L106,13 L122,62 L138,23 L152,40 L245,40 L267,40 L281,11 L297,64 L313,21 L327,40 L420,40 L442,40 L456,15 L472,60 L488,24 L502,40 L520,40" />
           </svg>
 
           <div class="status-list">
@@ -1056,7 +1203,7 @@
                 <div class="dept-icon">01</div>
                 <span class="status-pill pill-urgent">24 ساعة</span>
               </div>
-              <h3 style="margin-top: 0.95rem;">قسم الطوارئ والإصابات الحادة</h3>
+              <h3 style="margin-top: 0.9rem;">قسم الطوارئ والإصابات الحادة</h3>
               <p>استقبال فوري للحالات الحرجة والإصابات، فرز طبي سريع، تثبيت العلامات الحيوية، وتنسيق الدخول الفوري لغرف العمليات أو العناية المركزة.</p>
             </div>
             <div class="dept-meta">
@@ -1071,7 +1218,7 @@
                 <div class="dept-icon">02</div>
                 <span class="status-pill pill-active">جراحة متقدمة</span>
               </div>
-              <h3 style="margin-top: 0.95rem;">الجراحة العامة والعظام والطوارئ الجراحية</h3>
+              <h3 style="margin-top: 0.9rem;">الجراحة العامة والعظام والطوارئ الجراحية</h3>
               <p>إجراء التدخلات الجراحية الدقيقة، جراحات الكسور والإصابات المركبة، والمتابعة الجراحية ما بعد العملية بمعايير تعقيم صارمة.</p>
             </div>
             <div class="dept-meta">
@@ -1086,7 +1233,7 @@
                 <div class="dept-icon">03</div>
                 <span class="status-pill pill-active">مراقبة مستمرة</span>
               </div>
-              <h3 style="margin-top: 0.95rem;">وحدة العناية المركزة (ICU)</h3>
+              <h3 style="margin-top: 0.9rem;">وحدة العناية المركزة (ICU)</h3>
               <p>مراقبة لصيقة ودقيقة للمرضى ذوي الحالات الحرجة باستخدام أجهزة التنفس والقياس الحيوي المستمر بإشراف أطباء عناية مركزة.</p>
             </div>
             <div class="dept-meta">
@@ -1101,7 +1248,7 @@
                 <div class="dept-icon">04</div>
                 <span class="status-pill pill-gold">تشخيص دقيق</span>
               </div>
-              <h3 style="margin-top: 0.95rem;">الأشعة التشخيصية والمقطعية والموجات فوق الصوتية</h3>
+              <h3 style="margin-top: 0.9rem;">الأشعة التشخيصية والمقطعية والموجات فوق الصوتية</h3>
               <p>تصوير طبي عالي الوضوح لدعم القرار السريري السريع في الحالات الطارئة والمتابعة الدورية للمرضى.</p>
             </div>
             <div class="dept-meta">
@@ -1116,7 +1263,7 @@
                 <div class="dept-icon">05</div>
                 <span class="status-pill pill-gold">مختبر وبنك دم</span>
               </div>
-              <h3 style="margin-top: 0.95rem;">المختبرات الطبية وبنك الدم</h3>
+              <h3 style="margin-top: 0.9rem;">المختبرات الطبية وبنك الدم</h3>
               <p>تحاليل الدم والكيمياء الحيوية والأحياء الدقيقة وتوفير وحدات الدم ومشتقاته وفق فحوصات المطابقة المعتمدة.</p>
             </div>
             <div class="dept-meta">
@@ -1131,7 +1278,7 @@
                 <div class="dept-icon">06</div>
                 <span class="status-pill pill-active">عيادات متخصصة</span>
               </div>
-              <h3 style="margin-top: 0.95rem;">الباطنية والقلب والأمراض المزمنة</h3>
+              <h3 style="margin-top: 0.9rem;">الباطنية والقلب والأمراض المزمنة</h3>
               <p>تشخيص ومتابعة أمراض القلب والضغط والسكري والأمراض الباطنية عبر خطط علاجية وقائية وتأهيلية مستمرة.</p>
             </div>
             <div class="dept-meta">
@@ -1143,16 +1290,72 @@
       </div>
     </section>
 
+    <!-- Additional Premium Cards: Specialized Care Pathways -->
+    <section id="pathways">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--gold">بطاقات المسارات النوعية</span>
+            <h2>وحدات الرعاية والإسناد المتخصصة</h2>
+          </div>
+          <p>
+            مسارات إضافية مصممة لتسريع التعامل مع الإصابات، دعم بنك الدم، وتنظيم إحالات المرضى والمتابعة بعد الخروج.
+          </p>
+        </div>
+
+        <div class="premium-grid">
+          <article class="premium-card">
+            <div>
+              <span class="premium-card__badge">مسار الإصابات والفرز</span>
+              <h3>وحدة الاستجابة للإصابات الحادة</h3>
+              <p>تنسيق فوري بين الفرز الأولي، التصوير الشعاعي، وغرف العمليات لتقليل زمن التدخل للحالات العاجلة.</p>
+            </div>
+            <ul class="checklist-mini">
+              <li>تقييم سريع للعلامات الحيوية والمجرى التنفسي</li>
+              <li>أولوية مباشرة للمختبر وبنك الدم</li>
+              <li>توجيه فوري للعمليات أو العناية المركزة</li>
+            </ul>
+          </article>
+
+          <article class="premium-card">
+            <div>
+              <span class="premium-card__badge">دعم حيوي مستمر</span>
+              <h3>منظومة بنك الدم والإمداد المخبري</h3>
+              <p>تأمين فصائل الدم ومشتقاته وإجراء التحاليل المرجعية بدقة عالية لدعم الجراحات والطوارئ.</p>
+            </div>
+            <ul class="checklist-mini">
+              <li>فحوصات مطابقة ومأمونية متكاملة</li>
+              <li>جاهزية مستمرة للحالات الطارئة والعمليات</li>
+              <li>تنسيق مباشر مع وحدات العناية المركزة</li>
+            </ul>
+          </article>
+
+          <article class="premium-card">
+            <div>
+              <span class="premium-card__badge">متابعة وإحالة</span>
+              <h3>مركز الإحالة والمتابعة السريرية</h3>
+              <p>تنظيم استقبال الحالات المحولة وتوثيق خطط العلاج والمراجعة الدورية للمرضى المستقرين.</p>
+            </div>
+            <ul class="checklist-mini">
+              <li>مراجعة التقارير والفحوصات السابقة</li>
+              <li>جدولة المتابعة التخصصية والوقائية</li>
+              <li>إرشادات واضحة للعلاج المنزلي والمراجعة</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- National & Field Operations Section -->
     <section id="operations">
       <div class="container">
         <div class="operations-banner">
           <div>
             <span class="eyebrow">الرسالة والدور المؤسسي</span>
-            <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 0.9rem;">
+            <h2 style="font-size: clamp(1.55rem, 2.8vw, 2.15rem); margin-bottom: 0.85rem;">
               انضباط طبي يخدم المرضى والإسناد الصحي في مختلف الظروف
             </h2>
-            <p style="color: var(--ink-secondary); margin-bottom: 1.4rem;">
+            <p style="color: var(--ink-secondary); margin-bottom: 1.35rem;">
               يجمع مستشفى السلاح الطبي بين الخبرة السريرية المؤسسية والقدرة على تنظيم العمل تحت ضغط الحالات العاجلة، مع الحفاظ على وضوح الإجراءات وتكامل الخدمات العلاجية والتشخيصية.
             </p>
             <a href="#booking" class="btn btn-primary">تواصل مع مكتب التنسيق الطبي</a>
@@ -1185,6 +1388,53 @@
       </div>
     </section>
 
+    <!-- FAQ Section -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--gold">إرشادات المراجعين</span>
+            <h2>أسئلة شائعة حول الاستقبال والخدمات</h2>
+          </div>
+          <p>
+            إجابات مختصرة تساعد المراجع أو المرافق على معرفة آلية التعامل مع الحالات الطارئة والمواعيد والإحالات.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>ماذا أفعل في حال وجود حالة طارئة أو إصابة عاجلة؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              توجه مباشرة إلى قسم الطوارئ أو تواصل عبر الخط الساخن للطوارئ للحصول على فرز سريري فوري دون انتظار مواعيد العيادات الخارجية.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>ما الذي يوفّره نموذج الحجز والفرز الأولي في هذه الصفحة؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              يساعدك على تجهيز ملخص منظم يتضمن اسم المراجع، رقم الهاتف، القسم المطلوب، مستوى الأولوية، وملاحظات الحالة مع إصدار رمز متابعة فوري.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>هل تتوفر خدمات المختبر والأشعة ضمن نفس المسار العلاجي؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              نعم، تعمل خدمات المختبرات وبنك الدم والأشعة التشخيصية بشكل متكامل لدعم قرارات الطوارئ والعمليات والعيادات التخصصية.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Booking & Triage Request Section -->
     <section id="booking">
       <div class="container">
@@ -1200,8 +1450,8 @@
 
         <div class="booking-grid">
           <div class="info-card">
-            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">قنوات الاستقبال والتنسيق</h3>
-            <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+            <h3 style="font-size: 1.2rem; margin-bottom: 0.45rem;">قنوات الاستقبال والتنسيق</h3>
+            <p style="color: var(--ink-secondary); font-size: 0.9rem;">
               للحالات الحرجة والطارئة يُرجى التوجه مباشرة إلى قسم الطوارئ أو الاتصال بالخط الساخن فورًا.
             </p>
             <ul class="info-list">
@@ -1310,6 +1560,15 @@
           const matches = filter === 'all' || card.dataset.category === filter;
           card.classList.toggle('hidden-dept', !matches);
         });
+      });
+    });
+
+    // FAQ accordion toggles
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
       });
     });
 
